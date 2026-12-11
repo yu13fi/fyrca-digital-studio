@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#183C35">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <title>FYRCA | Administración privada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/admin.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
@@ -52,11 +56,10 @@
           <div class="full items-editor"><label for="proposalPlan">Plan FYRCA</label><select id="proposalPlan" class="full"><option value="">Seleccionar un plan (opcional)</option></select><label for="proposalExtra">Servicio adicional</label><select id="proposalExtra" class="full"><option value="">Seleccionar adicional (opcional)</option></select><div class="items-heading"><strong>Servicios incluidos</strong><button id="addProposalItem" class="secondary" type="button">+ Agregar ítem</button></div><div id="proposalItems" class="proposal-items"></div></div>
           <button class="primary full" type="submit">Guardar propuesta y generar PDF</button>
         </form>
-        <div id="proposalsList" class="data-list"></div>
       </section>
       <p id="adminMessage" class="message" role="status"></p>
     </section>
-    <footer>FYRCA Digital Studio · Información comercial confidencial</footer>
+    <footer>FYRCA Studio Digital · Información comercial confidencial</footer>
   </main>
 </body>
 </html>

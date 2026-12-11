@@ -1,49 +1,45 @@
-# FYRCA — Digital Studio
+# FYRCA Studio Digital
 
-Sitio estático de una página para presentar los servicios de FYRCA y facilitar el contacto.
+Sitio estático de una página y panel privado para administrar planes, adicionales y propuestas comerciales.
 
-## Archivos
+## Estructura
 
 ```text
-fyrca_web/
-├── index.html              # Contenido y estructura
-├── assets/
-│   ├── css/
-│   │   └── styles.css      # Estilos y diseño responsive
-│   └── js/
-│       └── main.js         # Menú, año del pie y formulario
-├── preview-server.js       # Servidor local para ver el sitio en la red
-└── README.md
+index.html                 Sitio público
+.gitignore                 Excluye secretos y archivos locales de Git
+404.html                   Página para direcciones inexistentes
+aviso-legal.html           Información legal del nombre comercial
+privacidad.html            Tratamiento de consultas y derechos
+assets/css/styles.css      Estilos del sitio
+assets/js/main.js          Interacciones, formularios, animaciones y mascota
+assets/images/             Certificación y poses de la mascota
+assets/images/favicon.svg  Favicon del sitio y del panel
+admin/index.html           Panel privado
+admin/assets/admin.css     Estilos del panel
+admin/assets/admin.js      Autenticación y operaciones de datos
+admin/assets/proposal-pdf.js Generación del PDF de propuestas
+supabase/rls-policies.sql  Políticas de acceso para las tablas privadas
+robots.txt                 Directivas de rastreo (sitemap pendiente del dominio final)
 ```
 
-## Abrir en una computadora
+Los archivos `main.js` y `styles.css` de la raíz son copias antiguas; el sitio carga los archivos de `assets/`. Editar estos últimos para cambiar la página.
 
-Abrí `index.html` directamente en el navegador. El sitio no requiere dependencias ni compilación.
+## Vista local
 
-## Ver desde un celular
-
-La computadora y el celular deben estar conectados a la misma red Wi-Fi. Con Node.js instalado, abrí PowerShell en esta carpeta y ejecutá:
+Desde esta carpeta, iniciar un servidor HTTP local con Python:
 
 ```powershell
-node preview-server.js
+py -m http.server 8000
 ```
 
-Abrí en el celular la URL que aparezca junto a **Vista en otro dispositivo**. Dejá la ventana de PowerShell abierta mientras lo revisás; detené el servidor con `Ctrl+C`.
+Abrir `http://localhost:8000` en el navegador. Para detener el servidor, presionar `Ctrl+C` en PowerShell. El panel está en `http://localhost:8000/admin/`.
 
-## Editar
+## Datos y acceso
 
-- Contenido y secciones: `index.html`.
-- Colores, estilos y adaptación a pantallas: `assets/css/styles.css`.
-- Interacciones y datos de contacto: `assets/js/main.js`, en el objeto `CONTACT`.
+El panel usa Supabase Auth y las tablas `fyrca_plans` y `fyrca_extras`. Las propuestas se convierten en PDF localmente y no se guardan en la base de datos. El navegador contiene una clave publishable; las políticas RLS de Supabase deben restringir las operaciones a la cuenta administradora. La comprobación de UID en JavaScript mejora el flujo de acceso, pero no reemplaza las políticas RLS.
 
-Conservá las rutas relativas y la estructura de carpetas al mover o publicar el sitio.
+El esquema de las tablas no está incluido en este repositorio. El archivo `supabase/rls-policies.sql` prepara permisos mínimos y políticas RLS para la cuenta administradora configurada en `admin/assets/admin.js`. Confirmar que las cuatro tablas existen y que el UID corresponde a la cuenta correcta antes de ejecutar el SQL desde Supabase SQL Editor. No publicar nunca una clave `service_role` en el navegador.
 
-## Formulario de contacto
+## Formularios públicos
 
-El formulario solicita nombre, correo, confirmación del correo y mensaje. La persona puede elegir cómo continuar:
-
-- **WhatsApp:** prepara el mensaje para el número configurado en `CONTACT`. La persona debe revisarlo y tocar **Enviar**.
-- **Correo:** abre la aplicación de correo del dispositivo con un email preparado para `correo`. La persona debe revisarlo y enviarlo.
-
-El sitio no envía ni almacena consultas. La persona debe revisar y enviar el mensaje desde WhatsApp o su aplicación de correo.
-
+Los formularios preparan un mensaje en WhatsApp o abren el correo del dispositivo. El visitante revisa y envía el mensaje; el sitio no almacena estas consultas.

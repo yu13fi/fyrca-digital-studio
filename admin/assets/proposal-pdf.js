@@ -4,7 +4,6 @@
   if(!form)return;
   const list=document.querySelector("#proposalItems");
   const add=document.querySelector("#addProposalItem");
-  const note=document.querySelector("#adminMessage");
   const money=value=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Number(value||0));
   function addRow(){
     const row=document.createElement("div");
@@ -47,9 +46,9 @@
     doc.save("FYRCA-propuesta-"+slug+".pdf");
   }
   add.addEventListener("click",addRow);addRow();
-  document.addEventListener("fyrca:proposal-saved",event=>{
+  document.addEventListener("fyrca:proposal-pdf-request",event=>{
     const data=new FormData(form),lines=event.detail.items.map(item=>({title:item.title,description:item.description||"",quantity:item.quantity,price:item.unit_price_ars}));
-    try{pdf(data,lines);note.textContent="Propuesta guardada y PDF generado.";}
-    catch(error){note.textContent=error.message;}
+    try{pdf(data,lines);event.detail.pdfGenerated=true;}
+    catch(error){event.detail.pdfError=error.message;}
   },true);
 })();

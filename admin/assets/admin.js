@@ -82,7 +82,6 @@
       await loadRows("fyrca_plans",$("#plansList"),row => `<article class="data-card"><div><h3>${safe(row.name)}</h3><p>${safe(row.description || "Sin descripción")}</p><p>${(row.features || []).map(safe).join(" · ")}</p></div><span class="price">${ars(row.price_ars)}</span></article>`);
       await fillProposalSelectors();
       await loadRows("fyrca_extras",$("#extrasList"),row => `<article class="data-card"><div><h3>${safe(row.name)}</h3><p>${safe(row.description || "Sin descripción")}</p></div><span class="price">${ars(row.price_ars)}</span></article>`);
-      await loadRows("fyrca_proposals",$("#proposalsList"),row => `<article class="data-card"><div><h3>${safe(row.client_name)} · ${safe(row.business_name || "Sin negocio")}</h3><p>${safe(row.email || "Sin correo")} · ${safe(row.whatsapp || "Sin WhatsApp")}</p><p>Estado: ${safe(row.status)} · Vigencia: ${safe(row.valid_until || "Sin fecha")}</p><p>${safe(row.notes || "")}</p></div></article>`);
       message(adminMessage,"Datos actualizados.");
     } catch (error) {
       message(adminMessage,"No se pudieron cargar los datos. Verificá la conexión y las políticas RLS. "+error.message,true);
@@ -127,20 +126,18 @@
     try { const {error}=await client.from("fyrca_extras").insert(record); if(error)throw error; event.currentTarget.reset(); await refreshAll(); }
     catch(error){message(adminMessage,"No se pudo guardar el adicional: "+error.message,true);}
   });
-  $("#proposalForm").addEventListener("submit", async event => {
+  $("#proposalForm").addEventListener("submit", event => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const record = {client_name:String(form.get("client_name")).trim(),business_name:String(form.get("business_name")).trim()||null,email:String(form.get("email")).trim()||null,whatsapp:String(form.get("whatsapp")).trim()||null,valid_until:String(form.get("valid_until"))||null,notes:String(form.get("notes")).trim()||null};
+    const proposalForm = event.currentTarget;
     try {
       const lineItems=[...document.querySelectorAll("#proposalItems .proposal-item-row")].map(row=>({title:row.querySelector(".item-title").value.trim(),description:row.querySelector(".item-description").value.trim()||null,quantity:Number(row.querySelector(".item-quantity").value||1),unit_price_ars:Number(row.querySelector(".item-price").value||0)})).filter(item=>item.title);
       if(!lineItems.length) throw new Error("Agregá al menos un servicio a la propuesta.");
-      const {data:proposal,error}=await client.from("fyrca_proposals").insert(record).select("id").single();
-      if(error) throw error;
-      const {error:itemError}=await client.from("fyrca_proposal_items").insert(lineItems.map(item=>({...item,proposal_id:proposal.id})));
-      if(itemError) throw itemError;
-      document.dispatchEvent(new CustomEvent("fyrca:proposal-saved",{detail:{record,items:lineItems}}));
-      event.currentTarget.reset();$("#proposalItems").innerHTML="";
-      await refreshAll();
+      const pdfEvent = new CustomEvent("fyrca:proposal-pdf-request",{detail:{items:lineItems,pdfError:null,pdfGenerated:false}});
+      document.dispatchEvent(pdfEvent);
+      if (pdfEvent.detail.pdfError) throw new Error(pdfEvent.detail.pdfError);
+      if (!pdfEvent.detail.pdfGenerated) throw new Error("No se pudo iniciar la descarga del PDF.");
+      proposalForm.reset();$("#proposalItems").innerHTML="";
+      message(adminMessage,"PDF generado y descargado. La propuesta no se guardó en la base de datos.");
     } catch(error) { message(adminMessage,"No se pudo crear la propuesta: "+error.message,true); }
   });
 
