@@ -110,8 +110,11 @@ nav{min-height:78px;display:flex;align-items:center;justify-content:space-betwee
 .store-check-submit{margin-top:10px;width:100%;cursor:pointer}
 .store-check-form-note,.form-note{font-size:.76rem;color:var(--muted);margin:14px 0 0}
 .portfolio-card{display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;border-radius:28px;background:#E5EEE5;border:1px solid var(--line)}
+.portfolio-card+.portfolio-card{margin-top:24px}
 .portfolio-art{min-height:330px;background:linear-gradient(135deg,var(--butter),var(--coral));color:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .portfolio-cookie{font-size:5rem}.portfolio-word{font:800 2.8rem Manrope,sans-serif;letter-spacing:-.06em}.portfolio-art small{letter-spacing:.2em;font-weight:800}
+.portfolio-art-alme{background:linear-gradient(145deg,#E8D9CC,#F8F1EA);color:#352B28}
+.portfolio-alme-word{font:500 clamp(3.5rem,8vw,6rem) Manrope,sans-serif;letter-spacing:.12em;line-height:1}
 .portfolio-stamp{position:absolute;right:22px;top:22px;border:1px solid currentColor;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;text-align:center;font-size:.62rem;font-weight:800;transform:rotate(12deg)}
 .portfolio-copy{padding:42px;align-self:center}
 .project-label{font-size:.7rem;letter-spacing:.12em;font-weight:800;color:#825044}
