@@ -115,6 +115,9 @@ nav{min-height:78px;display:flex;align-items:center;justify-content:space-betwee
 .portfolio-cookie{font-size:5rem}.portfolio-word{font:800 2.8rem Manrope,sans-serif;letter-spacing:-.06em}.portfolio-art small{letter-spacing:.2em;font-weight:800}
 .portfolio-art-alme{background:linear-gradient(145deg,#E8D9CC,#F8F1EA);color:#352B28}
 .portfolio-alme-word{font:500 clamp(3.5rem,8vw,6rem) Manrope,sans-serif;letter-spacing:.12em;line-height:1}
+.portfolio-art-restaurante{background:linear-gradient(145deg,#F2C078,#FCE7B5);color:#482E1C}
+.portfolio-restaurant-icon{font-size:2.5rem;line-height:1}
+.portfolio-restaurant-word{margin:10px 0;font:800 clamp(2.4rem,5vw,4.2rem)/.9 Manrope,sans-serif;letter-spacing:-.07em;text-align:center}
 .portfolio-stamp{position:absolute;right:22px;top:22px;border:1px solid currentColor;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;text-align:center;font-size:.62rem;font-weight:800;transform:rotate(12deg)}
 .portfolio-copy{padding:42px;align-self:center}
 .project-label{font-size:.7rem;letter-spacing:.12em;font-weight:800;color:#825044}
